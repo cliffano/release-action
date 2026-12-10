@@ -12,3 +12,14 @@ jobs:
         with:
           release_type: 'minor'
           push_changes: 'false'
+  test-release-branch:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+      - name: Test Release Action with release branch
+        uses: ./
+        with:
+          release_type: 'minor'
+          push_changes: 'false'
+          release_branch: 'release/test'

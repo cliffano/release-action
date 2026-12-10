@@ -31,6 +31,24 @@ The release_type value can be one of `major`, `minor`, or `patch`.
 
 When running tests, set push_changes to false so the action does not push commits or tags to remote repository.
 
+Create a minor release on a separate branch, and open a pull request from that branch into the current branch:
+
+```yaml
+jobs:
+  build:
+    steps:
+      - uses: cliffano/release-action@main
+        with:
+          release_type: 'minor'
+          github_token: ${{ secrets.GITHUB_TOKEN_WITH_WORKFLOW_TRIGGER }}
+          release_branch: 'release/minor'
+          create_pull_request: 'true'
+```
+
+When release_branch is set, the action creates that branch from the current branch before cutting off the release, and pushes the release commits and tags to it instead of the current branch.
+
+When create_pull_request is `true`, the action creates a pull request from release_branch into the current branch. This requires release_branch to be set and push_changes to be `true`. Use a token other than the default `GITHUB_TOKEN`, otherwise the pull request does not trigger CI workflows. Merge the pull request with a merge commit so the release tag stays on a commit in the current branch's history.
+
 ## Colophon
 
 <!-- BEGIN:DEVELOPERS_GUIDE -->
