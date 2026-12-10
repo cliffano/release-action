@@ -13,7 +13,9 @@
 | <code>github_token</code> | <p>GitHub token</p> | <code>true</code> | <code>""</code> |
 | <code>git_user_name</code> | <p>Git user name</p> | <code>false</code> | <code>pakkunbot</code> |
 | <code>git_user_email</code> | <p>Git user email</p> | <code>false</code> | <code>pakkunbot@users.noreply.github.com</code> |
-| <code>push_changes</code> | <p>Whether to push release commit and tags to remote repository</p> | <code>false</code> | <code>true</code> |</p>
+| <code>push_changes</code> | <p>Whether to push release commit and tags to remote repository</p> | <code>false</code> | <code>true</code> |
+| <code>release_branch</code> | <p>Name of the branch to create for the release commits and tags. When empty, the release is made on the current branch</p> | <code>false</code> | <code>""</code> |
+| <code>create_pull_request</code> | <p>Whether to create a pull request from release<em>branch into the current branch. Requires release</em>branch to be set and push_changes to be 'true'</p> | <code>false</code> | <code>false</code> |</p>
 <h2>Runs</h2>
 <p>This action is a <code>composite</code> action.</p>
 <h2>Usage</h2>
@@ -48,5 +50,17 @@ push_changes:
 #
 # Required: false
 # Default: true
+
+release_branch:
+# Name of the branch to create for the release commits and tags. When empty, the release is made on the current branch
+#
+# Required: false
+# Default: ""
+
+create_pull_request:
+# Whether to create a pull request from release_branch into the current branch. Requires release_branch to be set and push_changes to be 'true'
+#
+# Required: false
+# Default: false
 </code></pre>
 <p>```</p>
