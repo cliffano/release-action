@@ -2,7 +2,7 @@
 name: Studio RTK Release GitHub Action
 description: |
   GitHub Action for creating a repository release using RTK.
-version: 2.2.1-pre.0
+version: 2.3.0
 author: Cliffano Subagio
 branding:
   icon: bookmark
@@ -33,12 +33,16 @@ inputs:
     required: false
     default: 'true'
   release_branch:
-    description: Name of the branch to create for the release commits and tags. When empty, the release is made on the current branch
+    description: >-
+      Name of the branch to create for the release commits and tags. When empty,
+      the release is made on the current branch
     type: string
     required: false
     default: ''
   create_pull_request:
-    description: Whether to create a pull request from release_branch into the current branch. Requires release_branch to be set and push_changes to be 'true'
+    description: >-
+      Whether to create a pull request from release_branch into the current
+      branch. Requires release_branch to be set and push_changes to be 'true'
     type: string
     required: false
     default: 'false'
