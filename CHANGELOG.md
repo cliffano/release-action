@@ -5,6 +5,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+### Added
+- Add release_branch input to cut off the release on a separate branch
+- Add create_pull_request input to create a pull request from the release branch
+- Add release with branch and create pull request examples
+- Add README Configuration section with input parameters
+
+### Changed
+- Rename example workflow to release-action-push-to-main-workflow.yaml
+- Upgrade Actobat to 1.7.0
 
 ## 2.2.0 - 2026-11-02
 ### Changed

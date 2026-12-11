@@ -32,9 +32,36 @@ inputs:
     type: string
     required: false
     default: 'true'
+  release_branch:
+    description: Name of the branch to create for the release commits and tags. When empty, the release is made on the current branch
+    type: string
+    required: false
+    default: ''
+  create_pull_request:
+    description: Whether to create a pull request from release_branch into the current branch. Requires release_branch to be set and push_changes to be 'true'
+    type: string
+    required: false
+    default: 'false'
 runs:
   using: composite
   steps:
+    - name: Validate inputs
+      shell: bash
+      env:
+        RELEASE_BRANCH: ${{ inputs.release_branch }}
+        CREATE_PULL_REQUEST: ${{ inputs.create_pull_request }}
+        PUSH_CHANGES: ${{ inputs.push_changes }}
+      run: |
+        if [ "${CREATE_PULL_REQUEST}" = "true" ]; then
+          if [ -z "${RELEASE_BRANCH}" ]; then
+            echo "::error::create_pull_request requires release_branch to be set"
+            exit 1
+          fi
+          if [ "${PUSH_CHANGES}" != "true" ]; then
+            echo "::error::create_pull_request requires push_changes to be 'true'"
+            exit 1
+          fi
+        fi
     - name: Checkout code from the current repository
       uses: actions/checkout@v7
       with:
@@ -50,6 +77,12 @@ runs:
     - name: Set git user name
       shell: bash
       run: git config --global user.name "${{ inputs.git_user_name }}"
+    - name: Create release branch
+      if: ${{ inputs.release_branch != '' }}
+      shell: bash
+      env:
+        RELEASE_BRANCH: ${{ inputs.release_branch }}
+      run: git checkout -b "${RELEASE_BRANCH}"
     - name: Install RTK
       shell: bash
       run: npm install -g rtk@4.4.0
@@ -62,4 +95,18 @@ runs:
       with:
         tags: true
         github_token: ${{ inputs.github_token }}
-        branch: ${{ github.ref }}
+        branch: ${{ inputs.release_branch || github.ref }}
+    - name: Create pull request from release branch
+      if: ${{ inputs.create_pull_request == 'true' }}
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.github_token }}
+        RELEASE_BRANCH: ${{ inputs.release_branch }}
+        BASE_BRANCH: ${{ github.ref_name }}
+      run: |
+        release_tag="$(git describe --tags --abbrev=0)"
+        gh pr create \
+          --base "${BASE_BRANCH}" \
+          --head "${RELEASE_BRANCH}" \
+          --title "Release ${release_tag}" \
+          --body "Release ${release_tag} created by RTK."

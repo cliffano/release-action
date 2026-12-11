@@ -1,0 +1,15 @@
+---
+name: Release Create Pull Request
+on: [workflow_dispatch]
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Cut off a minor release on a release branch and create a pull request
+        uses: cliffano/release-action@main
+        with:
+          release_type: 'minor'
+          github_token: ${{ secrets.RELEASE_GITHUB_TOKEN }}
+          release_branch: 'release/${{ github.run_id }}'
+          create_pull_request: 'true'
